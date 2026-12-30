@@ -1,0 +1,681 @@
+{
+"jag": [
+"pron",
+[
+"ich"
+]
+],
+"vara": [
+"verb",
+[
+"sein"
+]
+],
+"det": [
+"pron",
+[
+"es",
+"das"
+]
+],
+"du": [
+"pron",
+[
+"du"
+]
+],
+"en": [
+"article",
+[
+"ein",
+"eine"
+]
+],
+"att": [
+"conj",
+[
+"dass",
+"zu"
+]
+],
+"inte": [
+"adv",
+[
+"nicht"
+]
+],
+"ha": [
+"verb",
+[
+"haben"
+]
+],
+"vi": [
+"pron",
+[
+"wir"
+]
+],
+"han": [
+"pron",
+[
+"er"
+]
+],
+"hon": [
+"pron",
+[
+"sie"
+]
+],
+"på": [
+"prep",
+[
+"auf",
+"an",
+"in"
+]
+],
+"i": [
+"prep",
+[
+"in"
+]
+],
+"för": [
+"prep",
+[
+"für",
+"zu",
+"denn"
+]
+],
+"som": [
+"conj",
+[
+"der",
+"die",
+"wie"
+]
+],
+"om": [
+"conj",
+[
+"wenn",
+"ob",
+"über"
+]
+],
+"vad": [
+"pron",
+[
+"was"
+]
+],
+"de": [
+"pron",
+[
+"sie",
+"die"
+]
+],
+"kunna": [
+"verb",
+[
+"können"
+]
+],
+"den": [
+"pron",
+[
+"der",
+"die",
+"es"
+]
+],
+"till": [
+"prep",
+[
+"zu",
+"nach",
+"bis"
+]
+],
+"min": [
+"pron",
+[
+"mein"
+]
+],
+"din": [
+"pron",
+[
+"dein"
+]
+],
+"sin": [
+"pron",
+[
+"sein (eigener)",
+"ihr (eigener)"
+]
+],
+"hans": [
+"pron",
+[
+"sein"
+]
+],
+"hennes": [
+"pron",
+[
+"ihr"
+]
+],
+"deras": [
+"pron",
+[
+"ihr"
+]
+],
+"vår": [
+"pron",
+[
+"unser"
+]
+],
+"er": [
+"pron",
+[
+"euer",
+"euch"
+]
+],
+"ni": [
+"pron",
+[
+"ihr"
+]
+],
+"ska": [
+"verb",
+[
+"werden",
+"sollen"
+]
+],
+"av": [
+"prep",
+[
+"von",
+"aus"
+]
+],
+"all": [
+"pron",
+[
+"alle",
+"all"
+]
+],
+"nu": [
+"adv",
+[
+"jetzt"
+]
+],
+"måste": [
+"verb",
+[
+"müssen"
+]
+],
+"man": [
+"noun",
+[
+"der Mann",
+"man"
+]
+],
+"då": [
+"adv",
+[
+"dann",
+"damals"
+]
+],
+"sig": [
+"pron",
+[
+"sich"
+]
+],
+"in": [
+"adv",
+[
+"hinein",
+"herein"
+]
+],
+"ut": [
+"adv",
+[
+"hinaus",
+"heraus"
+]
+],
+"upp": [
+"adv",
+[
+"hinauf",
+"auf"
+]
+],
+"ner": [
+"adv",
+[
+"hinunter",
+"herunter"
+]
+],
+"finnas": [
+"verb",
+[
+"geben (es gibt)",
+"existieren"
+]
+],
+"sen": [
+"adv",
+[
+"dann",
+"danach",
+"spät"
+]
+],
+"annan": [
+"pron",
+[
+"anderer"
+]
+],
+"låta": [
+"verb",
+[
+"lassen",
+"klingen"
+]
+],
+"vem": [
+"pron",
+[
+"wer"
+]
+],
+"kanske": [
+"adv",
+[
+"vielleicht"
+]
+],
+"än": [
+"adv",
+[
+"als",
+"noch"
+]
+],
+"denna": [
+"pron",
+[
+"dieser",
+"diese"
+]
+],
+"ingen": [
+"pron",
+[
+"kein",
+"niemand"
+]
+],
+"någon": [
+"pron",
+[
+"jemand",
+"irgendein"
+]
+],
+"vilken": [
+"pron",
+[
+"welcher"
+]
+],
+"vid": [
+"prep",
+[
+"an",
+"bei"
+]
+],
+"åt": [
+"prep",
+[
+"für"
+]
+],
+"böra": [
+"verb",
+[
+"sollte"
+]
+],
+"fel": [
+"adj",
+[
+"falsch"
+]
+],
+"utan": [
+"prep",
+[
+"ohne",
+"sondern"
+]
+],
+"vän": [
+"noun",
+[
+"der Freund",
+"die Freundin"
+]
+],
+"morgon": [
+"noun",
+[
+"der Morgen"
+]
+],
+"lite": [
+"adv",
+[
+"ein wenig",
+"etwas"
+]
+],
+"väl": [
+"adv",
+[
+"wohl",
+"gut"
+]
+],
+"när": [
+"adv",
+[
+"wann",
+"wenn",
+"als"
+]
+],
+"dom": [
+"pron",
+[
+"sie"
+]
+],
+"samma": [
+"pron",
+[
+"derselbe",
+"gleich"
+]
+],
+"egen": [
+"pron",
+[
+"eigen"
+]
+],
+"varje": [
+"pron",
+[
+"jeder"
+]
+],
+"två": [
+"num",
+[
+"zwei"
+]
+],
+"fara": [
+"noun",
+[
+"die Gefahr"
+]
+],
+"tack": [
+"intj",
+[
+"danke"
+]
+],
+"skola": [
+"noun",
+[
+"die Schule"
+]
+],
+"var": [
+"adv",
+[
+"wo"
+]
+],
+"fortfarande": [
+"adv",
+[
+"noch immer"
+]
+],
+"rätt": [
+"adj",
+[
+"richtig"
+]
+],
+"gång": [
+"noun",
+[
+"das Mal"
+]
+],
+"pengar": [
+"noun",
+[
+"das Geld"
+]
+],
+"håll": [
+"noun",
+[
+"die Richtung"
+]
+],
+"stolt": [
+"adj",
+[
+"stolz"
+]
+],
+"må": [
+"verb",
+[
+"sich fühlen"
+]
+],
+"åka": [
+"verb",
+[
+"fahren",
+"reisen"
+]
+],
+"tycka": [
+"verb",
+[
+"finden",
+"meinen"
+]
+],
+"se": [
+"verb",
+[
+"sehen"
+]
+],
+"fortsätta": [
+"verb",
+[
+"weitermachen",
+"fortfahren"
+]
+],
+"först": [
+"adv",
+[
+"zuerst"
+]
+],
+"första": [
+"num",
+[
+"erster",
+"erste"
+]
+],
+"slut": [
+"noun",
+[
+"das Ende"
+]
+],
+"mycket": [
+"adv",
+[
+"viel",
+"sehr"
+]
+],
+"mer": [
+"adv",
+[
+"mehr"
+]
+],
+"många": [
+"pron",
+[
+"viele"
+]
+],
+"bli": [
+"verb",
+[
+"werden",
+"bleiben"
+]
+],
+"få": [
+"verb",
+[
+"bekommen",
+"dürfen"
+]
+],
+"sedan": [
+"adv",
+[
+"dann",
+"seit"
+]
+],
+"där": [
+"adv",
+[
+"dort",
+"da"
+]
+],
+"beklaga": [
+"verb",
+[
+"bedauern"
+]
+],
+"minne": [
+"noun",
+[
+"die Erinnerung",
+"das Gedächtnis"
+]
+],
+"sista": [
+"adj",
+[
+"letzter",
+"letzte"
+]
+],
+"fram": [
+"adv",
+[
+"vorwärts",
+"hervor"
+]
+],
+"bråttom": [
+"adv",
+[
+"eilig"
+]
+],
+"norra": [
+"adj",
+[
+"nördlich"
+]
+],
+"både": [
+"conj",
+[
+"sowohl"
+]
+],
+"studie": [
+"noun",
+[
+"die Studie"
+]
+],
+"allemansrätt": [
+"noun",
+[
+"das Jedermannsrecht"
+]
+],
+"ovänlig": [
+"adj",
+[
+"unfreundlich"
+]
+],
+"sommarstuga": [
+"noun",
+[
+"das Sommerhaus"
+]
+]
+}

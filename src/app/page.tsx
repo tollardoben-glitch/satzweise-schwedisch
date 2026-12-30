@@ -1,69 +1,44 @@
-import Image from "next/image";
+"use client";
+import { useLiveQuery } from "dexie-react-hooks";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { Button, Loading } from "@/components/ui";
+import { db } from "@/db/db";
+import { dayKey } from "@/core/time";
+import { dayStats, nextNewWords, openSession, setKnownRank } from "@/db/repo";
 
-export default function Home() {
+export default function Today() {
+  const router = useRouter();
+  const data = useLiveQuery(async () => {
+    const now = Date.now();
+    const stats = await dayStats(db, now);
+    return { ...stats, open: await openSession(db, now), fresh: (await nextNewWords(db, stats.plan.fresh)).length, done: await db.sessions.where("day").equals(dayKey(now)).filter((s) => s.finishedAt !== null).count() };
+  }, []);
+  if (!data) return <Loading />;
+  if (data.settings.knownRank === null) return (
+    <section className="space-y-6">
+      <h1>Schwedisch lernen, Satz für Satz</h1>
+      <p>Damit du nichts lernst, was du schon kannst, schätzt ein kurzer Test deinen Wortschatz. Er dauert höchstens fünf Minuten.</p>
+      <div className="grid gap-3">
+        <Button look="primary" onClick={() => router.push("/einstufung")}>Einstufungstest starten</Button>
+        <Button onClick={() => void setKnownRank(db, 0)}>Ich fange bei null an</Button>
+      </div>
+      <p className="text-muted">Einen Stand von einem anderen Gerät kannst du in den <Link className="text-accent underline" href="/einstellungen">Einstellungen</Link> importieren.</p>
+    </section>
+  );
+  const { plan, open, fresh, due, done } = data;
+  const nothing = !open && plan.reviews + fresh === 0;
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <section className="space-y-8">
+      <div className="flex items-start justify-between"><h1>{open ? "Weiter, wo du warst" : nothing ? "Für heute ist alles gelernt" : done ? "Noch eine Runde?" : "Deine Session für heute"}</h1><Link href="/einstellungen" className="-my-2 py-3 pl-4 text-accent underline underline-offset-4">Einstellungen</Link></div>
+      {open ? <p className="satz">Karte {Math.min(open.position + 1, open.queue.length)} von {open.queue.length}</p> : (
+        <dl className="space-y-4">
+          <div className="flex items-baseline gap-4"><dd className="w-16 text-right text-4xl font-bold tabular-nums">{plan.reviews}</dd><dt>Wiederholungen{due.length > plan.reviews && <span className="block text-sm text-muted">{due.length} sind fällig, der Rest kommt morgen</span>}</dt></div>
+          <div className="flex items-baseline gap-4"><dd className="w-16 text-right text-4xl font-bold tabular-nums">{fresh}</dd><dt>neue Wörter{plan.fresh < data.settings.newPerDay && !done && <span className="block text-sm text-muted">weniger als sonst, zuerst die Wiederholungen</span>}</dt></div>
+        </dl>
+      )}
+      {nothing ? <p>Morgen geht es weiter. Wenn du noch magst: <Link className="text-accent underline" href="/lesen">etwas lesen</Link> bringt mehr als Karten auf Vorrat.</p>
+        : <Button look="primary" className="w-full text-lg" onClick={() => router.push("/session")}>{open ? "Fortsetzen" : "Starten"}</Button>}
+    </section>
   );
 }

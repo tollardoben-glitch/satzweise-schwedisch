@@ -1,26 +1,33 @@
 @import "tailwindcss";
+@import "@fontsource-variable/atkinson-hyperlegible-next/index.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --bg: #f4f6f9; --surface: #ffffff; --ink: #14202c; --muted: #506070; --line: #cfd8e1; --control: #74879a;
+  --accent: #1d5382; --on-accent: #ffffff; --mark: #ffe28a; --good: #1c6640; --bad: #a12c25;
 }
-
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0f161d; --surface: #18222c; --ink: #e8edf2; --muted: #a3b3c2; --line: #2d3b49; --control: #71859a;
+  --accent: #90c4ef; --on-accent: #0d1a26; --mark: #665311; --good: #82d1a5; --bad: #f29c94;
+}
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg); --color-surface: var(--surface); --color-ink: var(--ink); --color-muted: var(--muted);
+  --color-line: var(--line); --color-control: var(--control); --color-accent: var(--accent); --color-on-accent: var(--on-accent);
+  --color-mark: var(--mark); --color-good: var(--good); --color-bad: var(--bad);
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@layer base {
+  body { @apply bg-bg text-ink font-sans text-[1.0625rem] leading-relaxed; }
+  h1 { @apply text-2xl font-bold leading-tight text-balance; }
+  h2 { @apply text-lg font-bold leading-snug; }
+  button, select, summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  input, textarea, select { @apply w-full rounded-lg border border-control bg-surface px-3 py-2.5 text-ink; }
 }
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .satz { @apply text-[1.6rem] leading-[1.55] font-medium; overflow-wrap: break-word; }
+  .marker { background: linear-gradient(transparent 12%, var(--mark) 12% 92%, transparent 92%); padding: 0 .15em; border-radius: .15em; color: inherit; }
 }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
